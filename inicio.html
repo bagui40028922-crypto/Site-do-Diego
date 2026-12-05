@@ -10,3 +10,6 @@
 <button onclick="verificarResposta('HTML')">HTML</button>
 <button onclick="verificarResposta('Python')">Python</button>
  <p id="resultadoPergunta"></p>
+
+<script>function verificarResposta(resposta){
+    if (resposta === "HTML") {document.getElementById("resultadoPergunta").textContent = "Acertou!";} else {document.getElementById("resultadoPergunta").textContent = "Errou! Tente novamente.";}}</script>
