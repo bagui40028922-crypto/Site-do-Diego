@@ -13,3 +13,12 @@
 
 <script>function verificarResposta(resposta){
     if (resposta === "HTML") {document.getElementById("resultadoPergunta").textContent = "Acertou!";} else {document.getElementById("resultadoPergunta").textContent = "Errou! Tente novamente.";}}</script>
+
+<h2>Indentificação</h2>
+<p>Qual é o seu nome?</p>
+
+<input id="nomeUsuario" type="text" placeholder="Digite seu nome">
+
+<button onclick="cumprimentarUsuario()">Confirmar</button>
+
+<p id="mensagemUsuario"></p>
