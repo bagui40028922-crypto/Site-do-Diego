@@ -124,12 +124,6 @@ arial-label="Próxima página">→</button>
 
 </a>
 
-<h2>Teste</h2>
-
-<button onclick="mostrarMensagem()">Clique aqui</button>
-<p id="resultado"></p>
-<script>function mostrarMensagem() {document.getElementById("resultado").textContent = "Testeeeeeeeeeeeeee";}</script>
-
 <style> 
 body {
     background-color: #EAF2F8;
@@ -139,10 +133,16 @@ body {
 button {
     background: #142B4A;
     color: #FFFFFF;
-    border-radius: 12px;
+    border: 1px solid #D5A65A
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 button:hover {
-    background-color: #EAF0F7;
+    background-color: #263445;
+    border-color: #D5A65A;
 }
 
 .botao-grande {
