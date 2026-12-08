@@ -110,7 +110,7 @@ arial-label="Abrir navegação">
     <div class="opcoes-navegação">
         <button id="voltar"
 arial-label="Voltar">←</button>
-        <button
+        <button id="Início"
 arial-label="Início">⌂</button>
         <button id="proxima-pagina"
 arial-label="proxima pagina">→</button>
@@ -378,6 +378,12 @@ const voltar =
 document.querySelector("#voltar");
 voltar.addEventListener('click', function() {
     window.location.href = 'inicio.html';
+});
+
+const Início =
+document.querySelector("#Início");
+Início.addEventListener('click', function() {
+    window.location.href = 'biblioteca.html'
 });
 
 </script>
