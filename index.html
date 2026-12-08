@@ -221,21 +221,6 @@ img {
     }
    
 }
-@media (max-width: 1000px) {
-    .nav-links {
-        width: 0;
-        right: 50%;
-        transform: translateX(50%);
-        padding-left: 0;
-        padding-right: 0;
-        transition: max-height 0.4s ease, opacity 0.3s ease, padding 0.4s ease;
-    }
-    .nav-links.aberto {
-        width: 80vw;
-        padding-left: 18px;
-        padding-right: 18px;
-    }
-}
 
 .nav-links {
     display: block;
@@ -368,6 +353,23 @@ img {
     background-color: #263445;
     border-bottom: 2px solid #D5A65A;
 }
+
+@media (max-width: 1000px) {
+    .nav-links {
+        width: 0;
+        right: 50%;
+        transform: translateX(50%);
+        padding-left: 0;
+        padding-right: 0;
+        transition: max-height 0.4s ease, opacity 0.3s ease, padding 0.4s ease, width 0.4s ease;
+    }
+    .nav-links.aberto {
+        width: 80vw;
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+}
+
 </style>
 
 <script>
