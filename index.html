@@ -117,8 +117,8 @@ arial-label="Abrir navegação">
 arial-label="Voltar">←</button>
         <button
 arial-label="Início">⌂</button>
-        <a href="pagina02.html"
-arial-label="proxima pagina">→</a>
+        <button id="proxima-pagina"
+arial-label="proxima pagina">→</button>
     </div>
 </nav>
 
@@ -358,6 +358,15 @@ const barra = document.querySelector('.barra-inferior');
 barra.addEventListener('click', function() {
     barra.classList.toggle('aberta');
 });
+
+
+const proximaPagina =
+document.querySelector('#proxima-pagina');
+proximaPagina.addEventListener('click', function() {
+    window.location.href = 'pagina02.html';
+});
+
+
 </script>
 
 
