@@ -228,7 +228,13 @@ img {
 }
 
 .nav-links {
-    display: none;
+    display: block;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    padding: 0 18px;
+    transition: max-height 0.4s ease, opacity 0.3s ease, padding 0.4s ease, visibility 0.4s ease;
     position: fixed;
     top: 80px;
     right: 10px;
