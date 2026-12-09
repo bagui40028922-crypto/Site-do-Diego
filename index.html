@@ -461,6 +461,35 @@ img {
     }
 }
 
+.carrossel-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.carrossel {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    flex: 1;
+}
+.item-carrossel {
+    flex: 0 0 200px;
+}
+.capa-historia {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: none;
+    border-radius: 8px;
+}
+.seta-carrossel {
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+
 </style>
 
 <script>
