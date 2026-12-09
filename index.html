@@ -574,7 +574,50 @@ Início.addEventListener('click', function() {
     window.location.href = 'biblioteca.html'
 });
 
+document.addEventListener("DOMContentLoaded",() => {
+    const c = document.querySelector(".carrossel");
+    const anterior = document.querySelector(".anterior");
+    const proximo = document.querySelector(".proximo");
+    const pausa = document = document.querySelector(".controle-carrossel");
+    const janela = document.querySelector(".janela-historia");
 
+    if(!c || !anterior ||!proximo ||!pausa ||!janela) return;
+
+    const itens = [...c.querySelectorALL(".item-carrossel")];
+    if (itens.length < 2) return;
+
+    const total = itens.length;
+    const copiar = item => {
+        const copia = item.cloneNode(true);
+        copia.dataset.copia = "sim";
+        return copia;
+    };
+    
+    const copiaFim = copiar(itens[total - 1]);
+    const copiaInicio = copiar(itens[0]);
+    c.prepend(copiaFim);
+    c.append(copiaInicio);
+
+    let atual = 0;
+    let ocupado = false;
+    let destinoPendente = null;
+    let timerFim, timerAuto;
+    let tocando = true;
+    let retomar = false;
+
+    function centralizar(item, suave = true) {
+        const caixa = c.getBoundingClientRect();
+        const foto = item.getBoundingClientRect();
+        const esquerda = c.scrollLeft + foto.width) / 2;
+
+        c.scrollTo({
+            left: esquerda,
+            behavior: suave ? "smooth" : "auto"
+        });
+    }
+                    
+
+    
 
 
 </script>
