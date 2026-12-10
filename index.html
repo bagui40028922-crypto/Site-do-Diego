@@ -663,7 +663,7 @@ document.addEventListener("DOMContentLoaded",() => {
         centralizar(destino);
     }
 
-    anterior.addEventListener('click", () => mover(-1));
+    anterior.addEventListener("click", () => mover(-1));
     proximo.addEventListener("click", () => mover(-1));
 
     function reproduzir() {
@@ -691,6 +691,33 @@ document.addEventListener("DOMContentLoaded",() => {
 
         const item = botao.closest(".item-carrossel");
         const img = botao.querySelector("img");
+        const titulo = item?.querySelector("h3");
+        if (!img || !titulo) return;
+
+        document.querySelector(".imagem-ampliada").src =
+            img.currentSrc || img.src;
+        document.querySelector(".imagem-ampliada").alt = img.alt;
+        document.querySelector(".titulo-ampliado").textContent =
+            titulo.textContent;
+
+        retomar = tocando;
+        pausar();
+        janela.showModal();
+    });
+
+    document.querySelector(".fechar-janela")
+      ?.addEventListener("click", () => janela.close());
+
+    janela.addEventListener("close", () => {
+        if (retomar) reproduzir();
+        retomar = false;
+    });
+
+    destacar(itens[0]);
+    centralizar(itens[0], false);
+    reproduzir();
+});
+            
         
 
         
