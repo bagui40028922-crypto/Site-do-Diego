@@ -581,9 +581,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const pausa = document.querySelector(".controle-carrossel");
     const janela = document.querySelector(".janela-historia");
 
-    if(!c || !anterior || !proximo || !pausa || !janela) return;
+    if (!c || !anterior || !proximo || !pausa || !janela) return;
 
-    const itens = [...c.querySelectorALL(".item-carrossel")];
+    const itens = [...c.querySelectorAll(".item-carrossel")];
     if (itens.length < 2) return;
 
     const total = itens.length;
@@ -592,7 +592,7 @@ document.addEventListener("DOMContentLoaded", () => {
         copia.dataset.copia = "sim";
         return copia;
     };
-    
+
     const copiaFim = copiar(itens[total - 1]);
     const copiaInicio = copiar(itens[0]);
     c.prepend(copiaFim);
@@ -609,7 +609,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const caixa = c.getBoundingClientRect();
         const foto = item.getBoundingClientRect();
         const esquerda = c.scrollLeft + foto.left - caixa.left
-            -(c.clientWidth – foto.width) / 2;
+            - (c.clientWidth – foto.width) / 2;
 
         c.scrollTo({
             left: esquerda,
@@ -625,6 +625,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function finalizar() {
         if (!destinoPendente) return;
+
         clearTimeout(timerFim);
         const destino = destinoPendente;
         destinoPendente = null;
@@ -659,12 +660,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 ? copiaFim
                 : itens[atual];
 
-
-
-
-
-
-        
         destinoPendente = destino;
         destacar(destino);
         centralizar(destino);
@@ -678,7 +673,7 @@ document.addEventListener("DOMContentLoaded", () => {
         tocando = true;
         pausa.textContent = "Pausar animação";
         pausa.setAttribute("aria-pressed", "false");
-        timerAuto = setInterva(() => mover(1), 5000);
+        timerAuto = setInterval(() => mover(1), 5000);
     }
 
     function pausar() {
@@ -727,5 +722,5 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 
-</script>
 
+</script>
