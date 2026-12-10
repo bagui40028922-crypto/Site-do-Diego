@@ -578,7 +578,7 @@ document.addEventListener("DOMContentLoaded",() => {
     const c = document.querySelector(".carrossel");
     const anterior = document.querySelector(".anterior");
     const proximo = document.querySelector(".proximo");
-    const pausa = document = document.querySelector(".controle-carrossel");
+    const pausa = document.querySelector(".controle-carrossel");
     const janela = document.querySelector(".janela-historia");
 
     if(!c || !anterior ||!proximo ||!pausa ||!janela) return;
@@ -608,7 +608,8 @@ document.addEventListener("DOMContentLoaded",() => {
     function centralizar(item, suave = true) {
         const caixa = c.getBoundingClientRect();
         const foto = item.getBoundingClientRect();
-        const esquerda = c.scrollLeft + foto.width) / 2;
+        const esquerda = c.scrollLeft + foto.left - caixa.left
+          -(c.clientWidth – foto.width) / 2;
 
         c.scrollTo({
             left: esquerda,
