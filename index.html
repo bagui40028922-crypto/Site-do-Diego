@@ -609,7 +609,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const caixa = c.getBoundingClientRect();
         const foto = item.getBoundingClientRect();
         const esquerda = c.scrollLeft + foto.left - caixa.left
-            - (c.clientWidth – foto.width) / 2;
+            - (c.clientWidth - foto.width) / 2;
 
         c.scrollTo({
             left: esquerda,
@@ -719,6 +719,7 @@ document.addEventListener("DOMContentLoaded", () => {
     centralizar(itens[0], false);
     reproduzir();
 });
+
 
 
 
