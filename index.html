@@ -654,11 +654,17 @@ document.addEventListener("DOMContentLoaded",() => {
         atual = (atual + direcao + total) % total;
 
         const destino = direcao === 1 && atual === 0
-          ? copiaInicio
-          : direcao === -1 && atual === total-1
-              ? copiaFim
-              : itens[atual];
+            ? copiaInicio
+            : direcao === -1 && atual === total-1
+                ? copiaFim
+                : itens[atual];
 
+
+
+
+
+
+        
         destinoPendente = destino;
         destacar(destino);
         centralizar(destino);
@@ -718,6 +724,9 @@ document.addEventListener("DOMContentLoaded",() => {
     centralizar(itens[0], false);
     reproduzir();
 });
+
+    
+
             
         
 
