@@ -674,6 +674,27 @@ document.addEventListener("DOMContentLoaded",() => {
         timerAuto = setInterva(() => mover(1), 5000);
     }
 
+    function pausar() {
+        clearInterval(timerAuto);
+        tocando = false;
+        pausa.textContent = "Retomar animação";
+        pausa.setAttribute("aria-pressed", "true");
+    }
+
+    pausa.addEventListener("click", () => {
+        tocando ? pausar() : reproduzir();
+    });
+
+    c.addEventListener("click", e => {
+        const botao = e.target.closest(".capa-historia");
+        if (!botao || !c.contains(botao)) return;
+
+        const item = botao.closest(".item-carrossel");
+        const img = botao.querySelector("img");
+        
+
+        
+
     
         
                     
