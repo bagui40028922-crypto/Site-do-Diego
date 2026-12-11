@@ -630,13 +630,25 @@ document.addEventListener("DOMContentLoaded", () => {
         const destino = destinoPendente;
         destinoPendente = null;
 
-        if (destino === copiaInicio) {
-            destacar(itens[0]);
-            centralizar(itens[0], false);
-        } else if (destino === copiaFim) {
-            destacar(itens[total - 1]);
-            centralizar(itens[total - 1], false);
+        if (destino === copiaInicio || destino === copiaFim) {
+            c.classList.add("sem-salto");
+
+            const original = destino === copiaInicio 
+                ? itens[0]
+                : itens[total - 1];
+
+            destacar(original);
+            centralizar(original, false);
+
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    c.classList.remove("sem-salto");
+                });
+            });
         }
+            
+
+    
 
         ocupado = false;
     }
@@ -721,6 +733,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
+     
 
 
 
