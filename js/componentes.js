@@ -15,3 +15,4 @@ async function carregarComponente(selector, arquivo) {
 document.addEventListener("DOMContentLoaded", () => {
   carregarComponente("#cabecalho", "componentes/cabecalho.html");
   carregarComponente("#rodape", "componentes/rodape.html");
+});
