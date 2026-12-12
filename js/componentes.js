@@ -1,4 +1,4 @@
-<script>
+
   async function carregarComponente(selector, arquivo) {
     const elemento = document.querySelector(seletor);
     if (!elemento) return;
@@ -16,5 +16,3 @@
 document.addEventListener("DOMContentLoaded", () => {
   carregarComponente("#cabecalho", "componentes/cabecalho.html");
   carregarComponente("#rodape", "componentes/rodape.html");
-});
-</script>
