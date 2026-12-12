@@ -4,11 +4,13 @@ async function carregarComponente(selector, arquivo) {
     try {
       const resposta = await fetch(arquivo);
       if (!resposta.ok) {
-        throw new Error(`Erro ao carregar ${arquivo}`);
+        throw new Error(`Erro ao carregar ${arquivo}. Status: ${resposta.status}`);
       }
-      elemento.innerHTML = await resposta.text();
+
+      const conteudo = await resposta.text();
+      elemento.innerHTML = conteudo;
     } catch (erro) {
-      console.error(erro);
+        console.error(`Erro ao carregar o componente ${seletor}:`,);
     }
   }
 
